@@ -1,0 +1,128 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Building2, Hammer, ShieldCheck, Phone, CreditCard } from "lucide-react";
+
+export default function Home() {
+  return (
+    <>
+      <div className="min-h-screen bg-gray-50 text-gray-900">
+        <section className="bg-gradient-to-r from-gray-900 to-gray-700 text-white">
+          <div className="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">S&S Metal Buildings — Built to Last</h1>
+              <p className="text-lg mb-8">S&S Metal Buildings proudly serves Metro Fort Worth and surrounding areas, delivering durable, cost-effective metal buildings for commercial, agricultural, and residential use.</p>
+              <div className="flex gap-4">
+                <Button as="a" href="tel:+16822300401" size="lg" className="rounded-2xl flex items-center gap-2"><Phone className="h-5 w-5" /> (682) 230-0401</Button>
+                <Button as="a" href="#quote-form" size="lg" className="rounded-2xl">Request a Free Quote</Button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Services Section */}
+        <section className="py-20">
+          <div className="max-w-7xl mx-auto px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">Our Services</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="rounded-2xl shadow-md">
+                <CardContent className="p-6 text-center">
+                  <Building2 className="mx-auto mb-4 h-10 w-10" />
+                  <h3 className="text-xl font-semibold mb-2">Metal Building Construction</h3>
+                  <p>Custom-engineered metal buildings for shops, warehouses, and facilities.</p>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl shadow-md">
+                <CardContent className="p-6 text-center">
+                  <Hammer className="mx-auto mb-4 h-10 w-10" />
+                  <h3 className="text-xl font-semibold mb-2">Design & Erection</h3>
+                  <p>From concept to completion, we handle design, fabrication, and installation.</p>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl shadow-md">
+                <CardContent className="p-6 text-center">
+                  <ShieldCheck className="mx-auto mb-4 h-10 w-10" />
+                  <h3 className="text-xl font-semibold mb-2">Repairs & Retrofits</h3>
+                  <p>Structural upgrades, roof replacements, and building expansions.</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Us */}
+        <section className="bg-white py-20">
+          <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+            <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <h2 className="text-3xl font-bold mb-6">Why Choose Us</h2>
+              <ul className="space-y-4 text-lg">
+                <li>• High-quality American steel</li>
+                <li>• On-time, on-budget delivery</li>
+                <li>• Licensed, insured, and experienced crews</li>
+                <li>• Competitive pricing and transparent quotes</li>
+              </ul>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Quote Form with Payment Options */}
+        <section id="quote-form" className="py-20 bg-gray-100">
+          <div className="max-w-3xl mx-auto px-6">
+            <h2 className="text-3xl font-bold mb-6 text-center">Request a Free Quote / Payment</h2>
+            <form action="https://formspree.io/f/your-form-id" method="POST" className="grid gap-4">
+              <input type="text" name="name" placeholder="Name" required className="p-3 border rounded-lg" />
+              <input type="email" name="email" placeholder="Email" required className="p-3 border rounded-lg" />
+              <input type="tel" name="phone" placeholder="Phone" required className="p-3 border rounded-lg" />
+              <input type="text" name="size" placeholder="Building Size (ft²)" className="p-3 border rounded-lg" />
+              <input type="text" name="type" placeholder="Building Type" className="p-3 border rounded-lg" />
+              <textarea name="message" placeholder="Additional details" className="p-3 border rounded-lg"></textarea>
+
+              {/* Payment Options */}
+              <div className="flex flex-col gap-2">
+                <label className="font-semibold">Payment Method</label>
+                <select name="paymentMethod" className="p-3 border rounded-lg">
+                  <option value="creditCard">Credit / Debit Card</option>
+                  <option value="paypal">PayPal</option>
+                  <option value="bankTransfer">Bank Transfer</option>
+                  <option value="cash">Cash / Check</option>
+                </select>
+              </div>
+
+              <button type="submit" className="bg-gray-900 text-white p-3 rounded-lg flex items-center justify-center gap-2">
+                <CreditCard className="h-5 w-5" /> Submit Request & Payment Info
+              </button>
+            </form>
+          </div>
+        </section>
+
+        {/* Google Maps */}
+        <section className="py-10">
+          <div className="max-w-7xl mx-auto px-6">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d134771.554117!2d-97.396378!3d32.755488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e992a4b05f2b1%3A0xf1b5e1b2b4d6d2f6!2sFort+Worth%2C+TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+              width="100%" height="400" style={{ border: 0 }} allowFullScreen={true} loading="lazy"
+            />
+          </div>
+        </section>
+
+        {/* Call to Action */}
+        <section className="bg-gray-900 text-white py-20">
+          <div className="max-w-7xl mx-auto px-6 text-center">
+            <h2 className="text-3xl font-bold mb-6">Ready to Build in Fort Worth?</h2>
+            <p className="mb-8 text-lg">Contact S&S Metal Buildings today for a free consultation and estimate throughout Metro Fort Worth and surrounding areas.</p>
+            <Button as="a" href="tel:+16822300401" size="lg" className="rounded-2xl flex items-center gap-2 mx-auto">
+              <Phone className="h-5 w-5" /> (682) 230-0401
+            </Button>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-gray-800 text-gray-300 py-6">
+          <div className="max-w-7xl mx-auto px-6 text-center text-sm">
+            © {new Date().getFullYear()} S&S Metal Buildings • Metro Fort Worth • sales@metalbuildings.com • (682) 230-0401
+          </div>
+        </footer>
+      </div>
+    </>
+  );
+}
